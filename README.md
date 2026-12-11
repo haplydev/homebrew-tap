@@ -36,6 +36,8 @@ hagos watch --install
 hagos doctor
 ```
 
+`hagos setup` also turns on the usage proxy, which Claude Code then uses to reach the API.
+
 ### Upgrade
 
 ```sh
@@ -56,4 +58,4 @@ brew uninstall --cask hagos
 
 ## For maintainers
 
-Each app's release writes its file in `Casks/` with GoReleaser. Do not edit these files by hand. When you add an app, add it to the table and give it a section like the one for Hagos.
+Each app's release writes its file in `Casks/` with GoReleaser. Do not edit these files by hand; change the `.goreleaser.yaml` in the app's repo instead. When you add an app, add it to the table and give it a section like the one for Hagos. Keep each app section in sync with the `caveats` in its GoReleaser config.
