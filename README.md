@@ -1,29 +1,42 @@
 # haplydev/homebrew-tap
 
-Homebrew tap for [Hagos](https://hagos.dev). macOS only.
+Homebrew tap for haplydev apps.
 
-## Install
+| App | Install | Platform |
+| --- | --- | --- |
+| [Hagos](#hagos) | `brew install --cask haplydev/tap/hagos` | macOS |
+
+## Using the tap
+
+Install an app by its full name. This adds the tap and installs the app in one step:
 
 ```sh
-brew install --cask haplydev/tap/hagos
+brew install --cask haplydev/tap/<app>
 ```
 
-This adds the tap and installs the cask in one step. To add the tap alone:
+Or add the tap first, then use the short name:
 
 ```sh
 brew tap haplydev/tap
-brew install --cask hagos
+brew install --cask <app>
 ```
 
-Then run:
+Upgrade with `brew upgrade --cask <app>`. When you have removed all apps from the tap, remove the tap with `brew untap haplydev/tap`.
+
+## Hagos
+
+[Hagos](https://hagos.dev) starts coding agents in Herdr, one git worktree per task.
+
+### Install
 
 ```sh
+brew install --cask haplydev/tap/hagos
 hagos setup
 hagos watch --install
 hagos doctor
 ```
 
-## Upgrade
+### Upgrade
 
 ```sh
 brew upgrade --cask hagos
@@ -32,16 +45,15 @@ hagos setup
 
 Run `hagos setup` after each upgrade. It puts the new skill, scripts and mods in place and restarts Hagos' services.
 
-## Uninstall
+### Uninstall
 
 Turn the services off first. Claude Code reaches the API through the Hagos usage proxy, so it stops working if you remove Hagos while the proxy is on.
 
 ```sh
 hagos usage --uninstall && hagos watch --uninstall
 brew uninstall --cask hagos
-brew untap haplydev/tap
 ```
 
 ## For maintainers
 
-GoReleaser writes the files in `Casks/` on each Hagos release. Do not edit them by hand.
+Each app's release writes its file in `Casks/` with GoReleaser. Do not edit these files by hand. When you add an app, add it to the table and give it a section like the one for Hagos.
