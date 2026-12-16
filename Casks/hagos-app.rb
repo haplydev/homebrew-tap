@@ -1,6 +1,6 @@
 cask "hagos-app" do
-  version "0.3.0"
-  sha256 "00b7ecc259168ef180fa4b928c2460f280e696fccf0362c27eafc2faf37e651c"
+  version "0.3.1"
+  sha256 "65570773b637aa0b3f9ea47194ebd3fa90e987697f8138790d228ae5415cc966"
 
   url "https://github.com/haplydev/hagos-releases/releases/download/v#{version}/hagos-app_#{version}.zip"
   name "Hagos"
